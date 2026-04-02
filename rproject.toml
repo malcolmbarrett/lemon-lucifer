@@ -1,0 +1,55 @@
+# this config was migrated from renv.lock on 2026-04-02
+[project]
+name = "/Users/malcolmbarrett/core/active/reference/lemon-lucifer"
+r_version = "4.4"
+
+repositories = [
+    { alias = "CRAN", url = "https://packagemanager.posit.co/cran/2024-12-14"},
+    { alias = "multiverse", url = "https://production.r-multiverse.org/2025-03-15" },
+]
+
+dependencies = [
+    { name = "Brobdingnag", repository = "CRAN" },
+    { name = "MetBrewer", repository = "CRAN" },
+    { name = "R.methodsS3", repository = "CRAN" },
+    { name = "RColorBrewer", repository = "CRAN" },
+    { name = "arrayhelpers", repository = "CRAN" },
+    { name = "backports", repository = "CRAN" },
+    { name = "base64url", repository = "CRAN" },
+    { name = "cachem", repository = "CRAN" },
+    { name = "callr", repository = "CRAN" },
+    { name = "cellranger", repository = "CRAN" },
+    { name = "clipr", repository = "CRAN" },
+    { name = "coda", repository = "CRAN" },
+    { name = "conflicted", repository = "CRAN" },
+    { name = "desc", repository = "CRAN" },
+    { name = "farver", repository = "CRAN" },
+    { name = "fastmap", repository = "CRAN" },
+    { name = "getip", repository = "CRAN" },
+    { name = "ggtext", repository = "CRAN" },
+    { name = "gridExtra", repository = "CRAN" },
+    { name = "htmlwidgets", repository = "CRAN" },
+    { name = "ids", repository = "CRAN" },
+    { name = "jquerylib", repository = "CRAN" },
+    { name = "juicyjuice", repository = "CRAN" },
+    { name = "labeling", repository = "CRAN" },
+    { name = "lmtest", repository = "CRAN" },
+    { name = "memoise", repository = "CRAN" },
+    { name = "modelr", repository = "CRAN" },
+    { name = "munsell", repository = "CRAN" },
+    { name = "numDeriv", repository = "CRAN" },
+    { name = "pkgconfig", repository = "CRAN" },
+    { name = "plyr", repository = "CRAN" },
+    { name = "prettyunits", repository = "CRAN" },
+    { name = "progress", repository = "CRAN" },
+    { name = "quadprog", repository = "CRAN" },
+    { name = "rematch", repository = "CRAN" },
+    { name = "rematch2", repository = "CRAN" },
+    { name = "shinybusy", repository = "CRAN" },
+    { name = "snakecase", repository = "CRAN" },
+    { name = "tensorA", repository = "CRAN" },
+    { name = "tidyselect", repository = "CRAN" },
+    { name = "tidyverse", repository = "CRAN" },
+    { name = "tinytable", git = "https://github.com/vincentarelbundock/tinytable", commit = "2349573fa5614dc42e12a0b878c58c6c90002211" },
+    { name = "cmdstanr", repository = "multiverse" },
+]
