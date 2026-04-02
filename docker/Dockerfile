@@ -48,13 +48,13 @@ ENV RENV_DOWNLOAD_METHOD libcurl
 RUN R -e 'install.packages("cmdstanr", repos = c("https://stan-dev.r-universe.dev", "https://packagemanager.posit.co/cran/latest"))'
 
 # Install the rest of the {renv} packages
-RUN R -e 'renv::restore()'
+RUN R -e 'renv::restore(exclude = "cmdstanr")'
 
 RUN chown -R rstudio:rstudio /home/rstudio/${PROJECT}
 
 # Install cmdstan
 RUN mkdir /home/rstudio/.cmdstan
-RUN R -e 'cmdstanr::install_cmdstan(dir = "/home/rstudio/.cmdstan", cpp_options = list("CXX" = "clang++"))'
+RUN R -e 'cmdstanr::install_cmdstan(dir = "/home/rstudio/.cmdstan", cpp_options = list("CXX" = "clang++"), version = "2.36.0")'
 RUN chown -R rstudio:rstudio /home/rstudio/.cmdstan
 
 # Install Quarto
@@ -66,9 +66,9 @@ RUN curl -L -o /tmp/quarto-linux-amd64.deb https://github.com/quarto-dev/quarto-
 
 # Install LaTeX
 USER rstudio
-RUN Rscript -e 'tinytex::install_tinytex()'
+RUN Rscript -e 'tinytex::install_tinytex(version = "2025.02")'
 ENV PATH="${PATH}:/home/rstudio/bin"
-RUN tlmgr update --all --self
+RUN tlmgr repository set https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2024/tlnet-final
 RUN tlmgr install \
     # dvisvgm stuff
     dvisvgm adjustbox collectbox currfile filemod gincltex standalone \
