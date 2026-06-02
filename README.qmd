@@ -179,15 +179,17 @@ It's also possible to not use Docker and instead run everything locally in a spe
    install.packages("cmdstanr", repos = c("https://stan-dev.r-universe.dev", "https://packagemanager.posit.co/cran/latest"))
    ```
 
-3. Run `renv::restore()` to install all the packages.
+3. Run `renv::restore(exclude = "cmdstanr")` to install all the packages.
 
-4. Run `cmdstanr::install_cmdstan()` to install [CmdStan](https://mc-stan.org/users/interfaces/cmdstan).
+4. Run `cmdstanr::install_cmdstan(version = "2.36.0")` to install [CmdStan](https://mc-stan.org/users/interfaces/cmdstan).
 
-5. Run `tinytex::install_tinytex()` to install a mimimal LaTeX installation if you don't have one installed already.
+5. Run `tinytex::install_tinytex(version = "2025.02")` to install a mimimal LaTeX installation if you don't have one installed already.
 
    TinyTex should install any additional LaTeX packages that it needs when it comes across anything that's missing. You can help it along by installing those non-core packages first with this R command:
 
    ```r
+   tinytex::tlmgr_repo("https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2024/tlnet-final")
+
    tinytex::tlmgr_install(
      # tikz things
      c("dvisvgm", "adjustbox", "collectbox", "currfile", "filemod", "gincltex", 
