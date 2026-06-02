@@ -14,8 +14,8 @@ services:
     environment:
       - DISABLE_AUTH=true  # Allow password-less login to RStudio server instance
       - IS_DOCKER=TRUE  # Used in the main repository
-      - CMDSTAN="/home/rstudio/.cmdstan/cmdstan-2.36.0"
-      - LIBGS="/usr/lib/aarch64-linux-gnu/libgs.so.9"
+      - CMDSTAN=/home/rstudio/.cmdstan/cmdstan-2.36.0
+      - LIBGS=/usr/lib/x86_64-linux-gnu/libgs.so.9
 
     volumes:
       # Mount the local lemon-lucifer folder into the container so that
@@ -23,9 +23,9 @@ services:
       # any changes the container makes appear locally
       - "../:/home/rstudio/lemon-lucifer"
 
-      # This makes Docker ignore the local renv folder and use the renv 
+      # This makes Docker ignore the local rv library folder and use the rv
       # package library that was created when the container was built
-      - "/home/rstudio/lemon-lucifer/renv"
+      - "/home/rstudio/lemon-lucifer/rv/library"
 
     command: sh -c "cd /home/rstudio/lemon-lucifer && Rscript _targets_config.R && /init > /dev/null 2>&1"
 

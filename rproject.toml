@@ -1,6 +1,6 @@
 # this config was migrated from renv.lock on 2026-04-02
 [project]
-name = "/Users/malcolmbarrett/core/active/reference/lemon-lucifer"
+name = "lemon-lucifer"
 r_version = "4.4"
 
 repositories = [
@@ -50,6 +50,45 @@ dependencies = [
     { name = "tensorA", repository = "CRAN" },
     { name = "tidyselect", repository = "CRAN" },
     { name = "tidyverse", repository = "CRAN" },
+    { name = "MASS", repository = "CRAN" },
+    { name = "R.cache", repository = "CRAN" },
+    { name = "R.oo", repository = "CRAN" },
+    { name = "R.utils", repository = "CRAN" },
+    { name = "brms", repository = "CRAN" },
+    { name = "bs4Dash", repository = "CRAN" },
+    { name = "collapse", repository = "CRAN" },
+    { name = "countrycode", repository = "CRAN" },
+    { name = "crew", repository = "CRAN" },
+    { name = "dplyr", repository = "CRAN" },
+    { name = "emoji", repository = "CRAN" },
+    { name = "ggh4x", repository = "CRAN" },
+    { name = "glue", repository = "CRAN" },
+    { name = "gt", repository = "CRAN" },
+    { name = "haven", repository = "CRAN" },
+    { name = "here", repository = "CRAN" },
+    { name = "lubridate", repository = "CRAN" },
+    { name = "marginaleffects", repository = "CRAN" },
+    { name = "markdown", repository = "CRAN" },
+    { name = "modelsummary", repository = "CRAN" },
+    { name = "patchwork", repository = "CRAN" },
+    { name = "pingr", repository = "CRAN" },
+    { name = "qs", repository = "CRAN" },
+    { name = "quarto", repository = "CRAN" },
+    { name = "readxl", repository = "CRAN" },
+    { name = "rstudioapi", repository = "CRAN" },
+    { name = "scales", repository = "CRAN" },
+    { name = "sf", repository = "CRAN" },
+    { name = "shiny", repository = "CRAN" },
+    { name = "shinyWidgets", repository = "CRAN" },
+    { name = "styler", repository = "CRAN" },
+    { name = "tarchetypes", repository = "CRAN" },
+    { name = "targets", repository = "CRAN" },
+    { name = "tidybayes", repository = "CRAN" },
+    { name = "visNetwork", repository = "CRAN" },
     { name = "tinytable", git = "https://github.com/vincentarelbundock/tinytable", commit = "2349573fa5614dc42e12a0b878c58c6c90002211" },
     { name = "cmdstanr", repository = "multiverse" },
+    "qs2",
+    "janitor",
+    "extraDistr",
+    "sessioninfo",
 ]

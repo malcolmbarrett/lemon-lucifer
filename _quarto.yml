@@ -18,6 +18,11 @@ project:
     # (which is doable since this whole build process is orchestrated by targets)
     - "!manuscript/"
 
+    # Don't descend into the rv package library. Quarto natively ignores renv/
+    # and packrat/ but not rv/, so without this it tries to render the example
+    # .qmd files bundled inside installed packages (e.g. the {quarto} package).
+    - "!rv/"
+
   resources:
     # But *do* place the outputs from the manuscript folders in the
     # rendered site folder

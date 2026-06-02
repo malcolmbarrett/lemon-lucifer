@@ -4,6 +4,13 @@ version = 2
 r_version = "4.4"
 
 [[packages]]
+name = "BH"
+version = "1.84.0-0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "Brobdingnag"
 version = "1.2-9"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -16,6 +23,13 @@ dependencies = [
 name = "DBI"
 version = "1.2.3"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "KernSmooth"
+version = "2.23-24"
+source = { builtin = true }
 force_source = false
 dependencies = []
 
@@ -45,6 +59,25 @@ dependencies = [
 ]
 
 [[packages]]
+name = "QuickJSR"
+version = "1.4.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "R.cache"
+version = "0.16.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "R.methodsS3", requirement = "(>= 1.8.1)" },
+    { name = "R.oo", requirement = "(>= 1.24.0)" },
+    { name = "R.utils", requirement = "(>= 2.10.1)" },
+    { name = "digest", requirement = "(>= 0.6.13)" },
+]
+
+[[packages]]
 name = "R.methodsS3"
 version = "1.8.2"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -52,8 +85,34 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "R.oo"
+version = "1.27.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "R.methodsS3", requirement = "(>= 1.8.2)" },
+]
+
+[[packages]]
+name = "R.utils"
+version = "2.12.3"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "R.oo",
+    "R.methodsS3",
+]
+
+[[packages]]
 name = "R6"
 version = "2.5.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "RApiSerialize"
+version = "0.1.4"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
@@ -71,6 +130,32 @@ version = "1.0.13-1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "RcppEigen"
+version = "0.3.4.0.2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "Rcpp", requirement = "(>= 0.11.0)" },
+]
+
+[[packages]]
+name = "RcppParallel"
+version = "5.1.9"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "StanHeaders"
+version = "2.32.10"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "RcppParallel", requirement = "(>= 5.1.4)" },
+    { name = "RcppEigen", requirement = "(>= 0.3.4.0.0)" },
+]
 
 [[packages]]
 name = "V8"
@@ -132,6 +217,40 @@ dependencies = [
 ]
 
 [[packages]]
+name = "bayesplot"
+version = "1.11.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "dplyr", requirement = "(>= 0.8.0)" },
+    { name = "ggplot2", requirement = "(>= 3.4.0)" },
+    { name = "ggridges", requirement = "(>= 0.5.5)" },
+    "glue",
+    "posterior",
+    "reshape2",
+    { name = "rlang", requirement = "(>= 0.3.0)" },
+    { name = "tibble", requirement = "(>= 2.0.0)" },
+    "tidyselect",
+]
+
+[[packages]]
+name = "bayestestR"
+version = "0.15.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "insight", requirement = "(>= 0.20.5)" },
+    { name = "datawizard", requirement = "(>= 0.13.0)" },
+]
+
+[[packages]]
+name = "bigD"
+version = "0.3.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "bit"
 version = "4.5.0.1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -148,6 +267,13 @@ dependencies = [
 ]
 
 [[packages]]
+name = "bitops"
+version = "1.0-9"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "blob"
 version = "1.2.4"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -155,6 +281,48 @@ force_source = false
 dependencies = [
     "rlang",
     { name = "vctrs", requirement = "(>= 0.2.1)" },
+]
+
+[[packages]]
+name = "bridgesampling"
+version = "1.1-2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "mvtnorm",
+    "Matrix",
+    "Brobdingnag",
+    "stringr",
+    "coda",
+    "scales",
+]
+
+[[packages]]
+name = "brms"
+version = "2.22.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "Rcpp", requirement = "(>= 0.12.0)" },
+    { name = "rstan", requirement = "(>= 2.29.0)" },
+    { name = "ggplot2", requirement = "(>= 2.0.0)" },
+    { name = "loo", requirement = "(>= 2.8.0)" },
+    { name = "posterior", requirement = "(>= 1.6.0)" },
+    { name = "Matrix", requirement = "(>= 1.1.1)" },
+    { name = "mgcv", requirement = "(>= 1.8-13)" },
+    { name = "rstantools", requirement = "(>= 2.1.1)" },
+    { name = "bayesplot", requirement = "(>= 1.5.0)" },
+    { name = "bridgesampling", requirement = "(>= 0.3-0)" },
+    { name = "glue", requirement = "(>= 1.3.0)" },
+    { name = "rlang", requirement = "(>= 1.0.0)" },
+    { name = "future", requirement = "(>= 1.19.0)" },
+    { name = "future.apply", requirement = "(>= 1.0.0)" },
+    "matrixStats",
+    "nleqslv",
+    "nlme",
+    "coda",
+    "abind",
+    "backports",
 ]
 
 [[packages]]
@@ -173,6 +341,23 @@ dependencies = [
     "stringr",
     { name = "tibble", requirement = "(>= 3.0.0)" },
     { name = "tidyr", requirement = "(>= 1.0.0)" },
+]
+
+[[packages]]
+name = "bs4Dash"
+version = "2.3.4"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "shiny", requirement = "(>= 1.6.0)" },
+    { name = "htmltools", requirement = "(>= 0.5.1.1)" },
+    { name = "jsonlite", requirement = "(>= 0.9.16)" },
+    "fresh",
+    { name = "waiter", requirement = "(>= 0.2.3)" },
+    { name = "httpuv", requirement = "(>= 1.5.2)" },
+    "lifecycle",
+    { name = "bslib", requirement = "(>= 0.2.4)" },
+    "httr",
 ]
 
 [[packages]]
@@ -234,6 +419,26 @@ dependencies = [
 ]
 
 [[packages]]
+name = "class"
+version = "7.3-22"
+source = { builtin = true }
+force_source = false
+dependencies = [
+    "MASS",
+]
+
+[[packages]]
+name = "classInt"
+version = "0.4-10"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "e1071",
+    "class",
+    "KernSmooth",
+]
+
+[[packages]]
 name = "cli"
 version = "3.6.3"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -273,6 +478,22 @@ dependencies = [
 ]
 
 [[packages]]
+name = "codetools"
+version = "0.2-20"
+source = { builtin = true }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "collapse"
+version = "2.0.18"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "Rcpp", requirement = "(>= 1.0.1)" },
+]
+
+[[packages]]
 name = "colorspace"
 version = "2.1-1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -298,6 +519,13 @@ dependencies = [
 ]
 
 [[packages]]
+name = "countrycode"
+version = "1.6.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "cpp11"
 version = "0.5.1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -312,6 +540,27 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "crew"
+version = "0.10.2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "cli", requirement = "(>= 3.1.0)" },
+    "data.table",
+    "getip",
+    "later",
+    { name = "mirai", requirement = "(>= 1.3.0)" },
+    { name = "nanonext", requirement = "(>= 1.3.0)" },
+    "processx",
+    "promises",
+    "ps",
+    "R6",
+    "rlang",
+    "tibble",
+    "tidyselect",
+]
+
+[[packages]]
 name = "curl"
 version = "6.0.1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -324,6 +573,15 @@ version = "1.16.4"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "datawizard"
+version = "0.13.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "insight", requirement = "(>= 0.20.5)" },
+]
 
 [[packages]]
 name = "dbplyr"
@@ -417,11 +675,41 @@ dependencies = [
 ]
 
 [[packages]]
+name = "e1071"
+version = "1.7-16"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "class",
+    "proxy",
+]
+
+[[packages]]
+name = "emoji"
+version = "16.0.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "glue",
+    "stringr",
+    "tibble",
+]
+
+[[packages]]
 name = "evaluate"
 version = "1.0.1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "extraDistr"
+version = "1.10.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "Rcpp",
+]
 
 [[packages]]
 name = "fansi"
@@ -469,11 +757,46 @@ dependencies = [
 ]
 
 [[packages]]
+name = "fresh"
+version = "0.2.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "bslib",
+    "htmltools",
+    "rstudioapi",
+    "sass",
+    "shiny",
+]
+
+[[packages]]
 name = "fs"
 version = "1.6.5"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "future"
+version = "1.34.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "digest",
+    { name = "globals", requirement = "(>= 0.16.1)" },
+    { name = "listenv", requirement = "(>= 0.8.0)" },
+    { name = "parallelly", requirement = "(>= 1.38.0)" },
+]
+
+[[packages]]
+name = "future.apply"
+version = "1.11.3"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "future", requirement = "(>= 1.28.0)" },
+    { name = "globals", requirement = "(>= 0.16.1)" },
+]
 
 [[packages]]
 name = "gargle"
@@ -508,6 +831,42 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "ggdist"
+version = "3.3.2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 3.5.0)" },
+    { name = "rlang", requirement = "(>= 0.3.0)" },
+    "cli",
+    "scales",
+    "tibble",
+    "vctrs",
+    "withr",
+    { name = "distributional", requirement = "(>= 0.3.2)" },
+    "numDeriv",
+    "glue",
+    "quadprog",
+    "gtable",
+    "Rcpp",
+]
+
+[[packages]]
+name = "ggh4x"
+version = "0.2.8"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 3.4.2)" },
+    "gtable",
+    "scales",
+    { name = "vctrs", requirement = "(>= 0.5.0)" },
+    { name = "rlang", requirement = "(>= 1.1.0)" },
+    "lifecycle",
+    "cli",
+]
+
+[[packages]]
 name = "ggplot2"
 version = "3.5.1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -528,6 +887,17 @@ dependencies = [
 ]
 
 [[packages]]
+name = "ggridges"
+version = "0.5.6"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 3.4.0)" },
+    { name = "scales", requirement = "(>= 0.4.1)" },
+    { name = "withr", requirement = "(>= 2.1.1)" },
+]
+
+[[packages]]
 name = "ggtext"
 version = "0.1.2"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -537,6 +907,15 @@ dependencies = [
     "gridtext",
     "rlang",
     "scales",
+]
+
+[[packages]]
+name = "globals"
+version = "0.16.3"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "codetools",
 ]
 
 [[packages]]
@@ -618,6 +997,34 @@ dependencies = [
 ]
 
 [[packages]]
+name = "gt"
+version = "0.11.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "base64enc", requirement = "(>= 0.1-3)" },
+    { name = "bigD", requirement = "(>= 0.2)" },
+    { name = "bitops", requirement = "(>= 1.0-7)" },
+    { name = "cli", requirement = "(>= 3.6.3)" },
+    { name = "commonmark", requirement = "(>= 1.9.1)" },
+    { name = "dplyr", requirement = "(>= 1.1.4)" },
+    { name = "fs", requirement = "(>= 1.6.4)" },
+    { name = "glue", requirement = "(>= 1.8.0)" },
+    { name = "htmltools", requirement = "(>= 0.5.8.1)" },
+    { name = "htmlwidgets", requirement = "(>= 1.6.4)" },
+    { name = "juicyjuice", requirement = "(>= 0.1.0)" },
+    { name = "magrittr", requirement = "(>= 2.0.3)" },
+    { name = "markdown", requirement = "(>= 1.13)" },
+    { name = "reactable", requirement = "(>= 0.4.4)" },
+    { name = "rlang", requirement = "(>= 1.1.4)" },
+    { name = "sass", requirement = "(>= 0.4.9)" },
+    { name = "scales", requirement = "(>= 1.3.0)" },
+    { name = "tidyselect", requirement = "(>= 1.2.1)" },
+    "vctrs",
+    { name = "xml2", requirement = "(>= 1.3.6)" },
+]
+
+[[packages]]
 name = "gtable"
 version = "0.3.6"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -645,6 +1052,15 @@ dependencies = [
     "tidyselect",
     { name = "vctrs", requirement = "(>= 0.3.0)" },
     "cpp11",
+]
+
+[[packages]]
+name = "here"
+version = "1.0.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "rprojroot", requirement = "(>= 2.0.2)" },
 ]
 
 [[packages]]
@@ -729,11 +1145,61 @@ dependencies = [
 ]
 
 [[packages]]
+name = "igraph"
+version = "2.1.2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "cli",
+    "lifecycle",
+    "magrittr",
+    "Matrix",
+    { name = "pkgconfig", requirement = "(>= 2.0.0)" },
+    "rlang",
+    "vctrs",
+    { name = "cpp11", requirement = "(>= 0.5.0)" },
+]
+
+[[packages]]
+name = "inline"
+version = "0.3.20"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "insight"
+version = "1.0.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "isoband"
 version = "0.2.7"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "janitor"
+version = "2.2.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "dplyr", requirement = "(>= 1.0.0)" },
+    "hms",
+    "lifecycle",
+    "lubridate",
+    "magrittr",
+    "purrr",
+    "rlang",
+    "stringi",
+    "stringr",
+    { name = "snakecase", requirement = "(>= 0.9.2)" },
+    { name = "tidyselect", requirement = "(>= 1.0.0)" },
+    { name = "tidyr", requirement = "(>= 0.7.0)" },
+]
 
 [[packages]]
 name = "jpeg"
@@ -815,12 +1281,30 @@ dependencies = [
 ]
 
 [[packages]]
+name = "listenv"
+version = "0.9.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "lmtest"
 version = "0.9-40"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = [
     "zoo",
+]
+
+[[packages]]
+name = "loo"
+version = "2.8.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "checkmate",
+    { name = "matrixStats", requirement = "(>= 0.52)" },
+    { name = "posterior", requirement = "(>= 1.5.0)" },
 ]
 
 [[packages]]
@@ -839,6 +1323,21 @@ version = "2.0.3"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "marginaleffects"
+version = "0.24.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "checkmate",
+    "data.table",
+    "generics",
+    { name = "insight", requirement = "(>= 0.20.3)" },
+    "rlang",
+    { name = "Rcpp", requirement = "(>= 1.0.0)" },
+    "RcppEigen",
+]
 
 [[packages]]
 name = "markdown"
@@ -885,6 +1384,15 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "mirai"
+version = "1.3.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "nanonext", requirement = "(>= 1.3.0)" },
+]
+
+[[packages]]
 name = "modelr"
 version = "0.1.11"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -901,6 +1409,23 @@ dependencies = [
 ]
 
 [[packages]]
+name = "modelsummary"
+version = "2.2.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "checkmate", requirement = "(>= 2.3.1)" },
+    { name = "data.table", requirement = "(>= 1.15.2)" },
+    "generics",
+    "glue",
+    { name = "insight", requirement = "(>= 0.20.3)" },
+    { name = "parameters", requirement = "(>= 0.22.1)" },
+    { name = "performance", requirement = "(>= 0.11.0)" },
+    { name = "tables", requirement = "(>= 0.9.17)" },
+    { name = "tinytable", requirement = "(>= 0.4.0)" },
+]
+
+[[packages]]
 name = "munsell"
 version = "0.5.1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -908,6 +1433,27 @@ force_source = false
 dependencies = [
     "colorspace",
 ]
+
+[[packages]]
+name = "mvtnorm"
+version = "1.3-2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "nanonext"
+version = "1.4.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "nleqslv"
+version = "3.3.5"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
 
 [[packages]]
 name = "nlme"
@@ -935,6 +1481,48 @@ dependencies = [
 ]
 
 [[packages]]
+name = "parallelly"
+version = "1.40.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "parameters"
+version = "0.24.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "bayestestR", requirement = "(>= 0.15.0)" },
+    { name = "datawizard", requirement = "(>= 0.13.0)" },
+    { name = "insight", requirement = "(>= 1.0.0)" },
+]
+
+[[packages]]
+name = "patchwork"
+version = "1.3.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "ggplot2", requirement = "(>= 3.0.0)" },
+    "gtable",
+    { name = "rlang", requirement = "(>= 1.0.0)" },
+    "cli",
+    "farver",
+]
+
+[[packages]]
+name = "performance"
+version = "0.12.4"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "bayestestR", requirement = "(>= 0.15.0)" },
+    { name = "insight", requirement = "(>= 0.20.5)" },
+    { name = "datawizard", requirement = "(>= 0.13.0)" },
+]
+
+[[packages]]
 name = "pillar"
 version = "1.9.0"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -947,6 +1535,28 @@ dependencies = [
     { name = "rlang", requirement = "(>= 1.0.2)" },
     { name = "utf8", requirement = "(>= 1.1.0)" },
     { name = "vctrs", requirement = "(>= 0.5.0)" },
+]
+
+[[packages]]
+name = "pingr"
+version = "2.0.5"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "processx",
+]
+
+[[packages]]
+name = "pkgbuild"
+version = "1.4.5"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "callr", requirement = "(>= 3.2.0)" },
+    { name = "cli", requirement = "(>= 3.4.0)" },
+    "desc",
+    "processx",
+    "R6",
 ]
 
 [[packages]]
@@ -1033,6 +1643,13 @@ dependencies = [
 ]
 
 [[packages]]
+name = "proxy"
+version = "0.4-27"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "ps"
 version = "1.8.1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -1053,11 +1670,50 @@ dependencies = [
 ]
 
 [[packages]]
+name = "qs"
+version = "0.27.2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "Rcpp",
+    { name = "RApiSerialize", requirement = "(>= 0.1.4)" },
+    { name = "stringfish", requirement = "(>= 0.15.1)" },
+    "BH",
+]
+
+[[packages]]
+name = "qs2"
+version = "0.1.4"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "Rcpp",
+    { name = "stringfish", requirement = "(>= 0.15.1)" },
+    "RcppParallel",
+]
+
+[[packages]]
 name = "quadprog"
 version = "1.5-8"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "quarto"
+version = "1.4.4"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "cli",
+    "jsonlite",
+    "later",
+    "processx",
+    "rlang",
+    "rmarkdown",
+    "rstudioapi",
+    "yaml",
+]
 
 [[packages]]
 name = "ragg"
@@ -1075,6 +1731,28 @@ version = "0.3.3"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []
+
+[[packages]]
+name = "reactR"
+version = "0.6.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "htmltools",
+]
+
+[[packages]]
+name = "reactable"
+version = "0.4.4"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "digest",
+    { name = "htmltools", requirement = "(>= 0.5.2)" },
+    { name = "htmlwidgets", requirement = "(>= 1.5.3)" },
+    "jsonlite",
+    "reactR",
+]
 
 [[packages]]
 name = "readr"
@@ -1143,6 +1821,17 @@ dependencies = [
 ]
 
 [[packages]]
+name = "reshape2"
+version = "1.4.4"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "plyr", requirement = "(>= 1.8.1)" },
+    "Rcpp",
+    "stringr",
+]
+
+[[packages]]
 name = "rlang"
 version = "1.1.4"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -1168,6 +1857,43 @@ dependencies = [
 ]
 
 [[packages]]
+name = "rprojroot"
+version = "2.0.4"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "rstan"
+version = "2.32.6"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "StanHeaders", requirement = "(>= 2.32.0)" },
+    { name = "inline", requirement = "(>= 0.3.19)" },
+    { name = "gridExtra", requirement = "(>= 2.3)" },
+    { name = "Rcpp", requirement = "(>= 1.0.7)" },
+    { name = "RcppParallel", requirement = "(>= 5.1.4)" },
+    { name = "loo", requirement = "(>= 2.4.1)" },
+    { name = "pkgbuild", requirement = "(>= 1.2.0)" },
+    "QuickJSR",
+    { name = "ggplot2", requirement = "(>= 3.3.5)" },
+    { name = "RcppEigen", requirement = "(>= 0.3.4.0.0)" },
+    { name = "BH", requirement = "(>= 1.75.0-0)" },
+]
+
+[[packages]]
+name = "rstantools"
+version = "2.4.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "desc",
+    { name = "Rcpp", requirement = "(>= 0.12.16)" },
+    { name = "RcppParallel", requirement = "(>= 5.0.1)" },
+]
+
+[[packages]]
 name = "rstudioapi"
 version = "0.17.1"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -1189,6 +1915,16 @@ dependencies = [
     "selectr",
     "tibble",
     { name = "xml2", requirement = "(>= 1.3)" },
+]
+
+[[packages]]
+name = "s2"
+version = "1.1.7"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "Rcpp",
+    { name = "wk", requirement = "(>= 0.6.0)" },
 ]
 
 [[packages]]
@@ -1223,6 +1959,13 @@ dependencies = [
 ]
 
 [[packages]]
+name = "secretbase"
+version = "1.0.3"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "selectr"
 version = "0.4-2"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -1230,6 +1973,29 @@ force_source = false
 dependencies = [
     "stringr",
     "R6",
+]
+
+[[packages]]
+name = "sessioninfo"
+version = "1.2.2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "cli", requirement = "(>= 3.1.0)" },
+]
+
+[[packages]]
+name = "sf"
+version = "1.0-19"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "classInt", requirement = "(>= 0.4-1)" },
+    { name = "DBI", requirement = "(>= 0.8)" },
+    "magrittr",
+    { name = "s2", requirement = "(>= 1.1.0)" },
+    { name = "units", requirement = "(>= 0.7-0)" },
+    "Rcpp",
 ]
 
 [[packages]]
@@ -1257,6 +2023,20 @@ dependencies = [
     { name = "bslib", requirement = "(>= 0.6.0)" },
     { name = "cachem", requirement = "(>= 1.1.0)" },
     { name = "lifecycle", requirement = "(>= 0.2.0)" },
+]
+
+[[packages]]
+name = "shinyWidgets"
+version = "0.8.7"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "bslib",
+    "sass",
+    { name = "shiny", requirement = "(>= 1.6.0)" },
+    { name = "htmltools", requirement = "(>= 0.5.1)" },
+    "jsonlite",
+    "rlang",
 ]
 
 [[packages]]
@@ -1289,6 +2069,16 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "stringfish"
+version = "0.16.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "Rcpp",
+    "RcppParallel",
+]
+
+[[packages]]
 name = "stringi"
 version = "1.8.4"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -1308,6 +2098,22 @@ dependencies = [
     { name = "rlang", requirement = "(>= 1.0.0)" },
     { name = "stringi", requirement = "(>= 1.5.3)" },
     { name = "vctrs", requirement = "(>= 0.4.0)" },
+]
+
+[[packages]]
+name = "styler"
+version = "1.10.3"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "cli", requirement = "(>= 3.1.1)" },
+    { name = "magrittr", requirement = "(>= 2.0.0)" },
+    { name = "purrr", requirement = "(>= 0.2.3)" },
+    { name = "R.cache", requirement = "(>= 0.15.0)" },
+    { name = "rlang", requirement = "(>= 1.0.0)" },
+    { name = "rprojroot", requirement = "(>= 1.1)" },
+    { name = "vctrs", requirement = "(>= 0.4.1)" },
+    { name = "withr", requirement = "(>= 2.3.0)" },
 ]
 
 [[packages]]
@@ -1332,6 +2138,56 @@ force_source = false
 dependencies = [
     "lifecycle",
     { name = "cpp11", requirement = "(>= 0.2.1)" },
+]
+
+[[packages]]
+name = "tables"
+version = "0.9.31"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "knitr",
+    "htmltools",
+]
+
+[[packages]]
+name = "tarchetypes"
+version = "0.11.0"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "dplyr", requirement = "(>= 1.0.0)" },
+    { name = "fs", requirement = "(>= 1.4.2)" },
+    { name = "rlang", requirement = "(>= 0.4.7)" },
+    { name = "secretbase", requirement = "(>= 0.4.0)" },
+    { name = "targets", requirement = "(>= 1.6.0)" },
+    { name = "tibble", requirement = "(>= 3.0.1)" },
+    { name = "tidyselect", requirement = "(>= 1.1.0)" },
+    { name = "vctrs", requirement = "(>= 0.3.4)" },
+    { name = "withr", requirement = "(>= 2.1.2)" },
+]
+
+[[packages]]
+name = "targets"
+version = "1.9.1"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "base64url", requirement = "(>= 1.4)" },
+    { name = "callr", requirement = "(>= 3.7.0)" },
+    { name = "cli", requirement = "(>= 2.0.2)" },
+    { name = "codetools", requirement = "(>= 0.2.16)" },
+    { name = "data.table", requirement = "(>= 1.12.8)" },
+    { name = "igraph", requirement = "(>= 2.0.0)" },
+    { name = "knitr", requirement = "(>= 1.34)" },
+    { name = "ps", requirement = "(>= 1.8.0)" },
+    { name = "R6", requirement = "(>= 2.4.1)" },
+    { name = "rlang", requirement = "(>= 1.0.0)" },
+    { name = "secretbase", requirement = "(>= 0.5.0)" },
+    { name = "tibble", requirement = "(>= 3.0.1)" },
+    { name = "tidyselect", requirement = "(>= 1.1.0)" },
+    { name = "vctrs", requirement = "(>= 0.2.4)" },
+    { name = "yaml", requirement = "(>= 2.2.1)" },
 ]
 
 [[packages]]
@@ -1365,6 +2221,28 @@ dependencies = [
     "pkgconfig",
     { name = "rlang", requirement = "(>= 1.0.2)" },
     { name = "vctrs", requirement = "(>= 0.4.2)" },
+]
+
+[[packages]]
+name = "tidybayes"
+version = "3.0.7"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    { name = "ggdist", requirement = "(>= 3.0.0)" },
+    { name = "dplyr", requirement = "(>= 1.1.0)" },
+    { name = "tidyr", requirement = "(>= 1.0.0)" },
+    { name = "ggplot2", requirement = "(>= 3.3.5)" },
+    "coda",
+    { name = "rlang", requirement = "(>= 0.3.0)" },
+    "arrayhelpers",
+    "tidyselect",
+    "tibble",
+    "magrittr",
+    { name = "posterior", requirement = "(>= 1.0.1)" },
+    "withr",
+    "cli",
+    "vctrs",
 ]
 
 [[packages]]
@@ -1474,6 +2352,15 @@ dependencies = [
 ]
 
 [[packages]]
+name = "units"
+version = "0.8-5"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "Rcpp",
+]
+
+[[packages]]
 name = "utf8"
 version = "1.2.4"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -1507,6 +2394,18 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "visNetwork"
+version = "2.1.2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "htmlwidgets",
+    "htmltools",
+    "jsonlite",
+    "magrittr",
+]
+
+[[packages]]
 name = "vroom"
 version = "1.6.5"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
@@ -1529,8 +2428,26 @@ dependencies = [
 ]
 
 [[packages]]
+name = "waiter"
+version = "0.2.5"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = [
+    "R6",
+    "shiny",
+    "htmltools",
+]
+
+[[packages]]
 name = "withr"
 version = "3.0.2"
+source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
+force_source = false
+dependencies = []
+
+[[packages]]
+name = "wk"
+version = "0.9.4"
 source = { repository = "https://packagemanager.posit.co/cran/2024-12-14" }
 force_source = false
 dependencies = []

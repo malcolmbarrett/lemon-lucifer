@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
-# STAGE 1: Main {renv} image with all packages + Stan
+# STAGE 1: Main rv image with all packages + Stan
 # ------------------------------------------------------------------------------
-FROM rocker/rstudio:4.4.1 AS renv-base
+FROM rocker/rstudio:4.4.1 AS rv-base
 
 ARG PROJECT="lemon-lucifer"
 
@@ -21,35 +21,27 @@ RUN apt-get update -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install general non-{renv} packages
+# Install general packages that live outside the rv project library
 RUN R -e "install.packages(c('rstudioapi'), \
             repos = c(CRAN = 'https://packagemanager.posit.co/cran/latest'))"
 
-# Copy core {renv} things into the container
-RUN mkdir -p /home/rstudio/${PROJECT}/renv/cache && chown rstudio:rstudio /home/rstudio/${PROJECT}
+# Install rv (https://a2-ai.github.io/rv-docs/)
+RUN curl -sSL https://raw.githubusercontent.com/A2-ai/rv/refs/heads/main/scripts/install.sh | bash \
+    && mv ~/.local/bin/rv /usr/local/bin/rv
+
+# Copy core rv files into the container
+RUN mkdir -p /home/rstudio/${PROJECT} && chown rstudio:rstudio /home/rstudio/${PROJECT}
 WORKDIR /home/rstudio/${PROJECT}
-COPY ../renv.lock renv.lock
+COPY ../rproject.toml rproject.toml
+COPY ../rv.lock rv.lock
 COPY ../.Rprofile .Rprofile
-COPY ../renv/activate.R renv/activate.R
-COPY ../renv/settings.json renv/settings.json
-COPY ../renv/.gitignore renv/.gitignore
+COPY ../rv/scripts/activate.R rv/scripts/activate.R
+COPY ../rv/scripts/rvr.R rv/scripts/rvr.R
+COPY ../rv/.gitignore rv/.gitignore
 
-# Install all {renv} packages
-ENV RENV_PATHS_CACHE renv/cache
-ENV RENV_DOWNLOAD_METHOD libcurl
-
-# This is supposed to happen automatically as part of `renv::restore()` below,
-# since {cmdstanr} is in the lockfile, but [due to an issue with
-# {renv}](https://github.com/rstudio/renv/issues/1961) (fixed in the development
-# version as of 2024-08-06), it doesn't install correctly because it is hosted
-# at <https://stan-dev.r-universe.dev> instead of CRAN. So for now, until the
-# next stable release of {renv}, it's easiest to install {cmdstanr} in a
-# separate step.
-RUN R -e 'install.packages("cmdstanr", repos = c("https://stan-dev.r-universe.dev", "https://packagemanager.posit.co/cran/latest"))'
-
-# Install the rest of the {renv} packages
-RUN R -e 'renv::restore(exclude = "cmdstanr")'
-
+# Install all packages into the project library with rv. {cmdstanr} comes from
+# the multiverse repository defined in rproject.toml, so it's installed here too.
+RUN rv sync
 RUN chown -R rstudio:rstudio /home/rstudio/${PROJECT}
 
 # Install cmdstan
@@ -91,7 +83,7 @@ RUN fc-cache -f -v
 # ------------------------------------------------------------------------------
 # STAGE 2: Use the pre-built image for the actual analysis + {targets} pipeline
 # ------------------------------------------------------------------------------
-FROM renv-base
+FROM rv-base
 
 # This .Rprofile contains commands that force RStudio server to load the
 # analysis project by default

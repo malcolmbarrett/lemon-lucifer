@@ -27,18 +27,20 @@ session_info$platform
 
 ## Packages
 
-We use the [{renv} package](https://rstudio.github.io/renv/) to create a stable version-specific library of packages. The official list of packages is included in [`renv.lock`](https://github.com/andrewheiss/lemon-lucifer/blob/main/renv.lock) and running this from the root of this project should install everything:
+We use [rv](https://a2-ai.github.io/rv-docs/) to create a stable version-specific library of packages. The official list of packages is included in [`rv.lock`](https://github.com/andrewheiss/lemon-lucifer/blob/main/rv.lock) and running this from the root of this project should install everything:
 
-```r
-renv::restore()
+```sh
+rv sync
 ```
 
-Here's the full list of packages in a less JSON-y format:
+Here's the full list of packages in a less TOML-y format:
 
 ```{r get-package-info}
 #| class-output: text
-packages_raw <- jsonlite::read_json(here::here("renv.lock"))$Packages |>
-  enframe()
+lock_lines <- readLines(here::here("rv.lock"))
+packages_raw <- tibble(
+  name = sub('^name = "(.*)"', "\\1", grep('^name = ', lock_lines, value = TRUE))
+)
 
 packages_in_project <- sessioninfo::package_info(packages_raw$name) |>
   as_tibble()
